@@ -1,3 +1,5 @@
+local wezterm = require('wezterm')
+
 -- A slightly altered version of catppucchin mocha
 -- stylua: ignore
 local mocha = {
@@ -29,66 +31,100 @@ local mocha = {
    crust     = '#11111b',
 }
 
+local monokai_pro = {
+   rosewater = '#FFD866', -- warm highlight
+   flamingo  = '#FF6188', -- pink/red
+   pink      = '#FF6188',
+   mauve     = '#AB9DF2', -- purple
+   red       = '#FF6188',
+   maroon    = '#FC9867', -- orange-red
+   peach     = '#FC9867', -- orange
+   yellow    = '#FFD866',
+   green     = '#A9DC76',
+   teal      = '#78DCE8',
+   sky       = '#78DCE8',
+   sapphire  = '#78DCE8',
+   blue      = '#78DCE8',
+   lavender  = '#AB9DF2',
+
+   text      = '#FCFCFA',
+   subtext1  = '#E6E6E6',
+   subtext0  = '#CFCFC2',
+   overlay2  = '#939391',
+   overlay1  = '#727072',
+   overlay0  = '#5B595C',
+
+   surface2  = '#4C4A4F',
+   surface1  = '#403E41',
+   surface0  = '#2D2A2E',
+
+   base      = '#2D2A2E',
+   mantle    = '#221F22',
+   crust     = '#19181A',
+}
+
+local custom = monokai_pro
+
 local colorscheme = {
-   foreground = mocha.text,
-   background = mocha.base,
-   cursor_bg = mocha.rosewater,
-   cursor_border = mocha.rosewater,
-   cursor_fg = mocha.crust,
-   selection_bg = mocha.surface2,
-   selection_fg = mocha.text,
+   foreground = custom.text,
+   background = custom.base,
+   cursor_bg = custom.rosewater,
+   cursor_border = custom.rosewater,
+   cursor_fg = custom.crust,
+   selection_bg = custom.surface2,
+   selection_fg = custom.text,
    ansi = {
-      '#0C0C0C', -- black
-      '#C50F1F', -- red
-      '#13A10E', -- green
-      '#C19C00', -- yellow
-      '#0037DA', -- blue
-      '#881798', -- magenta/purple
-      '#3A96DD', -- cyan
-      '#CCCCCC', -- white
+      custom.surface1, -- black
+      custom.red,      -- red
+      custom.green,    -- green
+      custom.yellow,   -- yellow
+      custom.blue,     -- blue
+      custom.pink,     -- magenta/purple
+      custom.teal,     -- cyan
+      custom.subtext1, -- white
    },
    brights = {
-      '#767676', -- black
-      '#E74856', -- red
-      '#16C60C', -- green
-      '#F9F1A5', -- yellow
-      '#3B78FF', -- blue
-      '#B4009E', -- magenta/purple
-      '#61D6D6', -- cyan
-      '#F2F2F2', -- white
+      custom.surface2, -- black
+      custom.red,      -- red
+      custom.green,    -- green
+      custom.yellow,   -- yellow
+      custom.blue,     -- blue
+      custom.pink,     -- magenta/purple
+      custom.teal,     -- cyan
+      custom.text,     -- white
    },
    tab_bar = {
-      background = 'rgba(0, 0, 0, 0.4)',
+      background = 'rgba(0, 0, 0, 0.0)',
       active_tab = {
-         bg_color = mocha.surface2,
-         fg_color = mocha.text,
+         bg_color = custom.green,
+         fg_color = custom.crust,
       },
       inactive_tab = {
-         bg_color = mocha.surface0,
-         fg_color = mocha.subtext1,
+         bg_color = wezterm.color.parse(custom.green):darken(0.55),
+         fg_color = custom.subtext1,
       },
       inactive_tab_hover = {
-         bg_color = mocha.surface0,
-         fg_color = mocha.text,
+         bg_color = wezterm.color.parse(custom.green):darken(0.3),
+         fg_color = custom.text,
       },
       new_tab = {
-         bg_color = mocha.base,
-         fg_color = mocha.text,
+         bg_color = custom.yellow,
+         fg_color = custom.lavender,
       },
       new_tab_hover = {
-         bg_color = mocha.mantle,
-         fg_color = mocha.text,
+         bg_color = custom.mantle,
+         fg_color = custom.text,
          italic = true,
       },
    },
-   visual_bell = mocha.red,
+   visual_bell = custom.red,
    indexed = {
-      [16] = mocha.peach,
-      [17] = mocha.rosewater,
+      [16] = custom.peach,
+      [17] = custom.rosewater,
    },
-   scrollbar_thumb = mocha.surface2,
-   split = mocha.overlay0,
-   compose_cursor = mocha.flamingo,
+   scrollbar_thumb = custom.surface2,
+   split = custom.overlay0,
+   compose_cursor = custom.flamingo,
 }
 
 return colorscheme
